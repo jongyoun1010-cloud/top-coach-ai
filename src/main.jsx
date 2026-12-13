@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { fetchChampionCatalog } from "./data/champions";
 import { OWNED_CHAMPIONS, MATCHUP_GUIDE_COUNT, getMatchupGuide } from "./data/matchups";
+import { getPickRecommendations } from "./data/pickRecommendations";
 import { TOP_LANE_ROSTER_SNAPSHOT } from "./data/topLaneRoster";
 import { createRoot } from "react-dom/client";
 import {
@@ -33,7 +34,6 @@ function App() {
   const [riotKey, setRiotKey] = useState("");
   const [showSettings, setShowSettings] = useState(false);
   const result = getMatchupGuide(myChampion, enemy);
-  const recommendation = myChampion;
   const phases = result?.phases || [
     { level: "초반", action: "검증된 이 챔피언 상성 가이드는 아직 없습니다. 우선 상대의 핵심 스킬 사거리와 재사용 대기시간을 확인하세요." },
     { level: "중반", action: "웨이브 상태와 정글 위치를 확인하고, 상대의 핵심 스킬이 빠진 뒤 교전을 판단하세요." },
@@ -47,6 +47,8 @@ function App() {
     () => topLaneChampions.filter(champion => champion.name.includes(query.trim()) || champion.id.toLowerCase().includes(query.trim().toLowerCase())),
     [topLaneChampions, query]
   );
+  const selectedEnemyId = topLaneChampions.find(champion => champion.name === enemy)?.id;
+  const pickRecommendations = getPickRecommendations(selectedEnemyId);
 
   return <div className="app-shell">
     <aside className="sidebar">
@@ -89,6 +91,21 @@ function App() {
           <div className="selector-divider"><Swords size={19}/></div>
           <div className="selector-col"><label>내 챔피언 선택</label><div className="owned-list">{OWNED_CHAMPIONS.map((c,i)=><button type="button" className={"owned "+(c===myChampion?"recommended":"")} key={c} onClick={()=>setMyChampion(c)}><div className={"mini-portrait p"+i}>{c.slice(0,1)}</div><span>{c}</span>{c===myChampion&&<CheckCircle2 size={16}/>}</button>)}</div></div>
         </section>
+        {pickRecommendations && <section className="pick-advisor panel">
+          <div className="section-head">
+            <div><div className="eyebrow"><Sparkles size={13}/> PICK ADVISOR</div><h3>상대에 맞는 추천 픽</h3><p>{enemy} 상대 · 보유 챔피언 3종 중 추천</p></div>
+            <span className="confidence-pill">추천 신뢰도: {pickRecommendations.confidence}</span>
+          </div>
+          <div className="pick-advisor-feature">
+            <div><span className="pick-first-label">가장 먼저 고려할 픽</span><h2>{pickRecommendations.bestPick}</h2><p>{pickRecommendations.reason}</p></div>
+            <button className="primary" onClick={() => setMyChampion(pickRecommendations.bestPick)}>{myChampion === pickRecommendations.bestPick ? "선택 중" : "이 챔피언 선택"}</button>
+          </div>
+          <div className="pick-ranking">{pickRecommendations.ranking.map((item, index) => <button key={item.champion} className={"pick-ranking-item "+(myChampion === item.champion ? "active" : "")} onClick={() => setMyChampion(item.champion)}>
+            <span className="pick-rank-number">{index + 1}</span><span className="pick-rank-copy"><b>{item.champion}</b><small>{item.label} · {item.rationale}</small></span>{myChampion === item.champion && <CheckCircle2 size={17}/>}
+          </button>)}</div>
+          <p className="pick-caution"><AlertTriangle size={14}/> {pickRecommendations.caution}</p>
+          <p className="pick-disclaimer">{pickRecommendations.disclaimer}</p>
+        </section>}
         <p className="muted">매치업 가이드 {MATCHUP_GUIDE_COUNT}개 · 탑 검색 후보 {topLaneChampions.length}종 · {TOP_LANE_ROSTER_SNAPSHOT.source} · {TOP_LANE_ROSTER_SNAPSHOT.patch} · {TOP_LANE_ROSTER_SNAPSHOT.region} {TOP_LANE_ROSTER_SNAPSHOT.rankBand} · {TOP_LANE_ROSTER_SNAPSHOT.asOf} 기준 · 픽률 {TOP_LANE_ROSTER_SNAPSHOT.minimumPickRate}% 이상</p>
 
         <section className="recommend panel">
