@@ -11,3 +11,25 @@
 @media(max-width:1200px){.main{padding:0 22px}.sidebar{width:210px}.owned{font-size:10px}.content-grid{grid-template-columns:1fr 1fr}}
 
 .owned{font:inherit;color:inherit;text-align:left;cursor:pointer}
+
+/* Matchup pick advisor */
+.pick-advisor{background:#1b222b;border-color:#394555}
+.pick-advisor .section-head{margin-bottom:14px}
+.pick-advisor .section-head h3{margin-top:5px;font-size:16px}
+.confidence-pill{font-size:10px;color:#d7c08f;border:1px solid #63563e;background:#2a2923;border-radius:20px;padding:7px 10px;white-space:nowrap}
+.pick-advisor-feature{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px;background:#242a32;border:1px solid #4c4a3d;border-radius:9px}
+.pick-first-label{font-size:10px;color:#d7b16d}
+.pick-advisor-feature h2{font-size:24px;margin:4px 0}
+.pick-advisor-feature p{font-size:11px;line-height:1.7;color:#b4becb;margin:0;max-width:760px}
+.pick-ranking{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.pick-ranking-item{display:flex;align-items:flex-start;gap:9px;min-width:0;text-align:left;padding:12px;background:#141a21;border:1px solid #303a47;border-radius:8px;color:#e8edf4;cursor:pointer}
+.pick-ranking-item.active{border-color:#c19a57;background:#2b2923}
+.pick-rank-number{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:50%;background:#303a47;color:#e8c783;font-size:11px;font-weight:800}
+.pick-rank-copy{min-width:0;flex:1}
+.pick-rank-copy b{display:block;font-size:12px;margin:2px 0 5px}
+.pick-rank-copy small{display:block;color:#98a5b5;font-size:9px;line-height:1.55}
+.pick-ranking-item svg{flex-shrink:0;color:#d8b16d}
+.pick-caution{display:flex;align-items:flex-start;gap:7px;color:#d7b16d;font-size:10px;line-height:1.6;margin:12px 0 5px}
+.pick-caution svg{flex-shrink:0;margin-top:1px}
+.pick-disclaimer{font-size:9px;line-height:1.6;color:#7f8b9b;margin:0}
+@media(max-width:1200px){.pick-ranking{grid-template-columns:1fr}}
