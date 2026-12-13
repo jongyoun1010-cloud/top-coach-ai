@@ -41,3 +41,13 @@ Windows 환경에서:
 ## 자동 업데이트 (Windows)
 
 설정 및 배포 절차는 `README-AUTO-UPDATE-KO.md`를 참고하세요. 기존 v0.1.0 사용자는 자동 업데이트 기능이 포함된 v0.2.0 설치 파일을 한 번 수동 설치해야 합니다.
+
+## Top-lane matchup database update (v0.3.0)
+
+- Opponent search now uses a role-specific roster snapshot rather than a short manually typed list.
+- The current roster snapshot is from LOL.PS: Patch 26.24, Korea, Emerald+, pick rate >=0.5%, captured 2026-12-13. It currently covers the commonly played top picks in that dataset.
+- Champion names/images are loaded from Riot Data Dragon; an offline top-roster fallback is included.
+- Matchup guides live independently in `src/data/matchups.js`. Unreviewed matchups show an explicit missing-data state instead of a made-up counter or win rate.
+- `src/data/statistics.js` defines the required fields for future ranked-stat integration (patch, region, rank, role, queue, sample size, and retrieval time).
+
+**Data limitation:** this is a roster/search coverage update, not a complete Master+ last-60-days matchup dataset. LOL.PS snapshot rank coverage is Emerald+, and only Aatrox currently has a tactical guide draft. Master+ matchups, win rates, builds, and automatic patch refresh still require a permitted stats provider and a validation pipeline.
