@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { fetchChampionCatalog } from "./data/champions";
-import { OWNED_CHAMPIONS, getMatchupGuide } from "./data/matchups";
+import { OWNED_CHAMPIONS, MATCHUP_GUIDE_COUNT, getMatchupGuide } from "./data/matchups";
 import { TOP_LANE_ROSTER_SNAPSHOT } from "./data/topLaneRoster";
 import { createRoot } from "react-dom/client";
 import {
@@ -11,7 +11,8 @@ import {
 import "./style.css";
 
 function App() {
-  const [enemy, setEnemy] = useState("아트록스");
+  const [enemy, setEnemy] = useState("갱플랭크");
+  const [myChampion, setMyChampion] = useState("요네");
   const [catalog, setCatalog] = useState([]);
   const [catalogVersion, setCatalogVersion] = useState(null);
   const [catalogLive, setCatalogLive] = useState(false);
@@ -31,8 +32,8 @@ function App() {
   const [region, setRegion] = useState("KR");
   const [riotKey, setRiotKey] = useState("");
   const [showSettings, setShowSettings] = useState(false);
-  const result = getMatchupGuide(enemy);
-  const recommendation = result?.recommendedPick || "데이터 미등록";
+  const result = getMatchupGuide(myChampion, enemy);
+  const recommendation = myChampion;
   const phases = result?.phases || [
     { level: "초반", action: "검증된 이 챔피언 상성 가이드는 아직 없습니다. 우선 상대의 핵심 스킬 사거리와 재사용 대기시간을 확인하세요." },
     { level: "중반", action: "웨이브 상태와 정글 위치를 확인하고, 상대의 핵심 스킬이 빠진 뒤 교전을 판단하세요." },
@@ -76,7 +77,7 @@ function App() {
 
       {tab==="matchup" && <>
         <section className="hero">
-          <div><div className="eyebrow"><Sparkles size={14}/> AI MATCHUP ASSISTANT</div><h1>탑 라인, 더 정확하게.</h1><p>현재 탑 메타 픽을 검색하고, 등록된 상성 가이드만 근거와 함께 표시합니다.</p></div>
+          <div><div className="eyebrow"><Sparkles size={14}/> AI MATCHUP ASSISTANT</div><h1>탑 라인, 더 정확하게.</h1><p>요네·암베사·잭스 기준으로 한국 탑 메타 63종과의 매치업 운영을 확인하세요.</p></div>
           <div className="hero-icon"><Target size={34}/></div>
         </section>
 
@@ -86,25 +87,25 @@ function App() {
             <div className="selected-enemy"><div className="champ-portrait enemy"><span>{enemy.slice(0,1)}</span></div><div><b>{enemy}</b><small>탑 메타 후보 · {TOP_LANE_ROSTER_SNAPSHOT.rankBand}</small></div><button className="change" onClick={()=>setQuery("")}>변경</button></div>
           </div>
           <div className="selector-divider"><Swords size={19}/></div>
-          <div className="selector-col"><label>내 챔피언 폭</label><div className="owned-list">{OWNED_CHAMPIONS.map((c,i)=><div className={"owned "+(c===recommendation?"recommended":"")} key={c}><div className={"mini-portrait p"+i}>{c.slice(0,1)}</div><span>{c}</span>{c===recommendation&&<CheckCircle2 size={16}/>}</div>)}</div></div>
+          <div className="selector-col"><label>내 챔피언 선택</label><div className="owned-list">{OWNED_CHAMPIONS.map((c,i)=><button type="button" className={"owned "+(c===myChampion?"recommended":"")} key={c} onClick={()=>setMyChampion(c)}><div className={"mini-portrait p"+i}>{c.slice(0,1)}</div><span>{c}</span>{c===myChampion&&<CheckCircle2 size={16}/>}</button>)}</div></div>
         </section>
-        <p className="muted">탑 검색 후보 {topLaneChampions.length}종 · {TOP_LANE_ROSTER_SNAPSHOT.source} · {TOP_LANE_ROSTER_SNAPSHOT.patch} · {TOP_LANE_ROSTER_SNAPSHOT.region} {TOP_LANE_ROSTER_SNAPSHOT.rankBand} · {TOP_LANE_ROSTER_SNAPSHOT.asOf} 기준 · 픽률 {TOP_LANE_ROSTER_SNAPSHOT.minimumPickRate}% 이상</p>
+        <p className="muted">매치업 가이드 {MATCHUP_GUIDE_COUNT}개 · 탑 검색 후보 {topLaneChampions.length}종 · {TOP_LANE_ROSTER_SNAPSHOT.source} · {TOP_LANE_ROSTER_SNAPSHOT.patch} · {TOP_LANE_ROSTER_SNAPSHOT.region} {TOP_LANE_ROSTER_SNAPSHOT.rankBand} · {TOP_LANE_ROSTER_SNAPSHOT.asOf} 기준 · 픽률 {TOP_LANE_ROSTER_SNAPSHOT.minimumPickRate}% 이상</p>
 
         <section className="recommend panel">
-          <div className="recommend-top"><div><div className="eyebrow">RECOMMENDED PICK</div><h2>{recommendation}</h2><p>{result ? result.status : "해당 상대의 검증된 상성 가이드가 아직 없습니다."}</p></div><div className="recommend-icon"><Swords size={27}/></div></div>
-          <p className="summary">{result?.summary || `${enemy} 상대의 상세 매치업 분석은 아직 등록되지 않았습니다. 데이터가 없는 상성을 임의로 유리·불리 판정하지 않습니다.`}</p>
+          <div className="recommend-top"><div><div className="eyebrow">SELECTED MATCHUP</div><h2>{myChampion} vs {enemy}</h2><p>{result ? result.status : "가이드 미등록"}</p></div><div className="recommend-icon"><Swords size={27}/></div></div>
+          <p className="summary">{result?.summary || `${myChampion} 대 ${enemy} 가이드를 찾을 수 없습니다. 데이터가 없는 상성을 임의로 유리·불리 판정하지 않습니다.`}</p>
         </section>
 
         <div className="content-grid">
-          <section className="panel"><div className="section-head"><div><h3><BookOpen size={18}/> 라인전 운영 가이드</h3><p>레벨 구간별 핵심 행동</p></div></div>
+          <section className="panel"><div className="section-head"><div><h3><BookOpen size={18}/> 라인전 운영 가이드</h3><p>{myChampion} 기준 레벨 구간별 핵심 행동</p></div></div>
             <div className="timeline">{phases.map((item,i)=><div className="timeline-item" key={item.level}><div className="timeline-dot">{i+1}</div><div><b>{item.level}</b><p>{item.action}</p></div></div>)}</div>
           </section>
-          <section className="panel"><div className="section-head"><div><h3><Shield size={18}/> 핵심 주의사항</h3><p>교전에서 놓치면 안 되는 점</p></div></div><div className="warning-box"><AlertTriangle size={18}/><p>{result?.danger || "검증된 대응 가이드가 없습니다. 상대의 주요 스킬과 소환사 주문을 먼저 확인하세요."}</p></div><div className="build-box"><b>라인 운영 · 통계 데이터 상태</b><p>{result?.macro || "현재 상성 가이드 미등록 상태입니다."} {result?.notes || ""}</p></div></section>
+          <section className="panel"><div className="section-head"><div><h3><Shield size={18}/> 핵심 주의사항</h3><p>교전에서 놓치면 안 되는 점</p></div></div><div className="warning-box"><AlertTriangle size={18}/><p>{result?.danger || "검증된 대응 가이드가 없습니다. 상대의 주요 스킬과 소환사 주문을 먼저 확인하세요."}</p></div><div className="build-box"><b>라인 운영 · 통계 데이터 상태</b><p>{result?.macro || "현재 매치업 가이드 미등록 상태입니다."} {result?.notes || ""}</p></div></section>
         </div>
       </>}
 
       {tab==="history" && <section className="panel empty-state"><History size={38}/><h2>내 전적 분석</h2><p>Riot ID와 API 연동을 완료하면 최근 경기, 탑 라인 성적, 챔피언별 승률과 반복되는 실수를 분석할 수 있습니다.</p><button className="primary" onClick={()=>setShowSettings(true)}>계정 연동 설정</button></section>}
-      {tab==="stats" && <section className="panel empty-state"><TrendingUp size={38}/><h2>통계 및 빌드</h2><p>챔피언 목록은 Data Dragon에서 불러오며, 탑 픽 분류는 LOL.PS의 한국 Emerald+ 26.24 스냅샷(2026-12-13, 픽률 0.5% 이상)을 사용합니다. 이는 Master+ 최근 2개월 통계가 아닙니다. 매치업별 승률과 룬/아이템 통계 연동은 별도 작업이 필요합니다.</p><span className="status-pill">외부 통계 공급원 연결 필요</span></section>}
+      {tab==="stats" && <section className="panel empty-state"><TrendingUp size={38}/><h2>통계 및 빌드</h2><p>챔피언 목록은 Data Dragon에서 불러오며, 탑 픽 분류는 LOL.PS의 한국 Emerald+ 26.24 스냅샷(2026-12-13, 픽률 0.5% 이상)을 사용합니다. 이는 Master+ 최근 2개월 통계가 아닙니다. 요네·암베사·잭스 3종과 탑 후보 63종의 정성적 운영 가이드 189개를 제공합니다. 승률·룬·아이템 통계는 별도 데이터 연동 전까지 표시하지 않습니다.</p><span className="status-pill">외부 통계 공급원 연결 필요</span></section>}
 
       <footer><span>TOP COACH AI</span><span>비공식 팬 제작 도구 · Riot Games와 제휴하지 않음</span></footer>
     </main>
