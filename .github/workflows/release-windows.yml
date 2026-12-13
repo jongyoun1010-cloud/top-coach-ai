@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: npm
       - name: Verify tag matches package version
         if: github.ref_type == 'tag'
         shell: pwsh
