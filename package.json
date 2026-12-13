@@ -1,6 +1,6 @@
 {
   "name": "top-coach-ai",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Personal League of Legends top-lane matchup coach",
   "main": "electron/main.cjs",
@@ -48,7 +48,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "YOUR_GITHUB_USERNAME",
+        "owner": "jongyoun1010-cloud",
         "repo": "top-coach-ai",
         "releaseType": "release"
       }
