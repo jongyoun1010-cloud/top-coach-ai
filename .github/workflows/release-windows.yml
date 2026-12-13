@@ -20,6 +20,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Verify tag matches package version
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $packageVersion = (Get-Content package.json | ConvertFrom-Json).version
+          $tagVersion = "${{ github.ref_name }}".TrimStart("v")
+          if ($packageVersion -ne $tagVersion) {
+            throw "Git tag v$tagVersion does not match package.json version $packageVersion"
+          }
       - name: Install dependencies
         run: npm install
       - name: Build and publish Windows installer
