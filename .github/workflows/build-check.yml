@@ -1,0 +1,23 @@
+name: Build check
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Fetch the branch ref, not the event SHA. This avoids the current
+          # checkout failure when the connector-created commit SHA is not
+          # directly fetchable by object id from GitHub's smart HTTP endpoint.
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: npm run build
