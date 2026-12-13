@@ -88,18 +88,9 @@ const PICK_PROFILES = {
 const LABELS = ["1순위 추천", "대안 픽", "상황별 선택"];
 
 export function getPickRecommendations(enemyName) {
-  const entry = Object.entries(PICK_ORDER).find(([id]) => {
-    const koNames = {
-      DrMundo: "문도 박사", KSante: "크산테", Chogath: "초가스",
-      MonkeyKing: "오공", MasterYi: "마스터 이"
-    };
-    return (koNames[id] || id) === enemyName ||
-      (id === "Yone" && enemyName === "요네") ||
-      (id === "Ambessa" && enemyName === "암베사");
-  });
-
-  if (!entry) return null;
-  const [enemyId, order] = entry;
+  const enemyId = PICK_ORDER[enemyName] ? enemyName : null;
+  if (!enemyId) return null;
+  const order = PICK_ORDER[enemyId];
   const first = order[0];
   const second = order[1];
   const third = order[2];
