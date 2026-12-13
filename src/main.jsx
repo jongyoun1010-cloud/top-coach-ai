@@ -88,6 +88,7 @@ function App() {
           <div className="selector-divider"><Swords size={19}/></div>
           <div className="selector-col"><label>내 챔피언 폭</label><div className="owned-list">{OWNED_CHAMPIONS.map((c,i)=><div className={"owned "+(c===recommendation?"recommended":"")} key={c}><div className={"mini-portrait p"+i}>{c.slice(0,1)}</div><span>{c}</span>{c===recommendation&&<CheckCircle2 size={16}/>}</div>)}</div></div>
         </section>
+        <p className="muted">탑 검색 후보 {topLaneChampions.length}종 · {TOP_LANE_ROSTER_SNAPSHOT.source} · {TOP_LANE_ROSTER_SNAPSHOT.patch} · {TOP_LANE_ROSTER_SNAPSHOT.region} {TOP_LANE_ROSTER_SNAPSHOT.rankBand} · {TOP_LANE_ROSTER_SNAPSHOT.asOf} 기준 · 픽률 {TOP_LANE_ROSTER_SNAPSHOT.minimumPickRate}% 이상</p>
 
         <section className="recommend panel">
           <div className="recommend-top"><div><div className="eyebrow">RECOMMENDED PICK</div><h2>{recommendation}</h2><p>{result ? result.status : "해당 상대의 검증된 상성 가이드가 아직 없습니다."}</p></div><div className="recommend-icon"><Swords size={27}/></div></div>
