@@ -5,8 +5,8 @@
 ## 현재 구현
 - OP.GG 스타일의 데스크톱 레이아웃
 - 상대 챔피언 검색 및 선택
-- 사용자 챔피언 폭(요네/암베사/잭스) 표시
-- 아트록스 매치업 가이드 샘플
+- 사용자 챔피언 선택(요네/암베사/잭스)
+- 요네·암베사·잭스 각각 한국 탑 후보 63종과의 정성적 매치업 가이드(총 189개, 미러전 포함)
 - 전적 분석 / 통계 화면의 초기 구조
 - Riot ID, 지역, API 키 입력 UI
 
@@ -17,7 +17,7 @@
 - 설정의 안전한 로컬 저장
 - 자동 패치 데이터 갱신
 
-중요: 현재 표시되는 아트록스 가이드는 UI 동작을 보여주기 위한 편집 가능한 샘플입니다. 최신 2개월 마스터+ 통계로 검증된 추천이나 실시간 데이터라고 간주하면 안 됩니다.
+중요: 189개 가이드는 챔피언별 스킬 상호작용을 바탕으로 작성한 정성적 운영 초안입니다. 매치업별 승률·최적 빌드·룬 통계로 검증된 자료가 아니며, 최신 2개월 마스터+ 통계나 실시간 추천으로 간주하면 안 됩니다.
 
 ## 실행 방법
 1. Node.js LTS 설치
@@ -47,7 +47,8 @@ Windows 환경에서:
 - Opponent search now uses a role-specific roster snapshot rather than a short manually typed list.
 - The current roster snapshot is from LOL.PS: Patch 26.24, Korea, Emerald+, pick rate >=0.5%, captured 2026-12-13. It currently covers the commonly played top picks in that dataset.
 - Champion names/images are loaded from Riot Data Dragon; an offline top-roster fallback is included.
-- Matchup guides live independently in `src/data/matchups.js`. Unreviewed matchups show an explicit missing-data state instead of a made-up counter or win rate.
+- Matchup guides live independently in `src/data/matchups.js`: 3 owned champions (Yone, Ambessa, Jax) x 63 top-lane roster opponents = 189 qualitative guides, including mirror matchups.
+- Each guide includes lane-phase actions, matchup-specific enemy threat/counterplay, macro notes, and an explicit statement that statistical verification is pending.
 - `src/data/statistics.js` defines the required fields for future ranked-stat integration (patch, region, rank, role, queue, sample size, and retrieval time).
 
-**Data limitation:** this is a roster/search coverage update, not a complete Master+ last-60-days matchup dataset. LOL.PS snapshot rank coverage is Emerald+, and only Aatrox currently has a tactical guide draft. Master+ matchups, win rates, builds, and automatic patch refresh still require a permitted stats provider and a validation pipeline.
+**Data limitation:** this is a qualitative matchup-guide layer, not a complete Master+ last-60-days statistical dataset. LOL.PS snapshot rank coverage is Emerald+. The 189 guides do not claim win-rate advantages or statistically optimal builds. Master+ matchup statistics, runes, builds, and automatic patch refresh still require a permitted stats provider and a validation pipeline.
