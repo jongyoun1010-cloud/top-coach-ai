@@ -6,6 +6,7 @@
 - OP.GG 스타일의 데스크톱 레이아웃
 - 상대 챔피언 검색 및 선택
 - 사용자 챔피언 선택(요네/암베사/잭스)
+- 상대 탑 챔피언에 따라 보유한 3개 챔피언의 추천 우선순위와 선택 근거 표시
 - 요네·암베사·잭스 각각 한국 탑 후보 63종과의 정성적 매치업 가이드(총 189개, 미러전 포함)
 - 전적 분석 / 통계 화면의 초기 구조
 - Riot ID, 지역, API 키 입력 UI
@@ -52,3 +53,10 @@ Windows 환경에서:
 - `src/data/statistics.js` defines the required fields for future ranked-stat integration (patch, region, rank, role, queue, sample size, and retrieval time).
 
 **Data limitation:** this is a qualitative matchup-guide layer, not a complete Master+ last-60-days statistical dataset. LOL.PS snapshot rank coverage is Emerald+. The 189 guides do not claim win-rate advantages or statistically optimal builds. Master+ matchup statistics, runes, builds, and automatic patch refresh still require a permitted stats provider and a validation pipeline.
+
+
+## Matchup pick advisor update
+
+- Added `src/data/pickRecommendations.js` with a matchup-identity heuristic for all 63 roster opponents.
+- The UI now ranks Yone, Ambessa, and Jax for the selected opponent, explains the recommended pick's strengths and risks, and lets the user select a recommended champion with one click.
+- Recommendations are qualitative champion-kit judgments, not win-rate predictions or patch-verified statistical rankings. The UI labels confidence conservatively and displays this limitation.
