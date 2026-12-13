@@ -1,0 +1,23 @@
+name: Package source archive
+
+on:
+  push:
+    branches:
+      - feature/matchup-database
+  workflow_dispatch:
+
+jobs:
+  source-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create source archive
+        run: |
+          zip -r top-coach-ai-v0.3.0-auto-update-source.zip . \
+            -x ".git/*" "node_modules/*" "release/*" "dist/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: top-coach-ai-v0.3.0-auto-update-source
+          path: top-coach-ai-v0.3.0-auto-update-source.zip
+          if-no-files-found: error
+          retention-days: 7
